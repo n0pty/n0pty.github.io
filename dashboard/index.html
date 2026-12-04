@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — Nopty Bot</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Inter", system-ui, "Segoe UI", sans-serif; -webkit-font-smoothing: antialiased;
+    min-height: 100vh; display: grid; place-items: center; padding: 20px;
+    background: #0b0c10; color: #eef0f6;
+    background-image: radial-gradient(800px 420px at 50% -10%, rgba(88,101,242,.25), transparent 70%);
+  }
+  .box { width: min(400px, 100%); background: #14151c; border: 1px solid rgba(255,255,255,.07); border-radius: 18px; padding: 34px 30px; text-align: center; box-shadow: 0 30px 80px -30px rgba(0,0,0,.7); }
+  .logo { width: 52px; height: 52px; margin: 0 auto 18px; border-radius: 14px; display: grid; place-items: center; background: linear-gradient(135deg, #5865f2, #7c4dff); }
+  .logo svg { width: 28px; height: 28px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: -.02em; }
+  p { color: #8d90a3; font-size: .9rem; margin-top: 6px; }
+  .bar { height: 4px; border-radius: 999px; background: #1a1b24; overflow: hidden; margin: 24px 0 22px; }
+  .bar i { display: block; height: 100%; width: 0; background: #5865f2; animation: load 2s linear forwards; }
+  @keyframes load { to { width: 100%; } }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; padding: 12px; border-radius: 10px; background: #5865f2; color: #fff; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  .btn:hover { background: #4752c4; }
+  .back { display: inline-block; margin-top: 14px; color: #8d90a3; font-size: .82rem; text-decoration: none; }
+  .back:hover { color: #eef0f6; }
+</style>
+</head>
+<body>
+  <main class="box">
+    <div class="logo"><svg viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 14h.01M15 14h.01"/></svg></div>
+    <h1>Nopty Bot</h1>
+    <p>Ouverture du dashboard…</p>
+    <div class="bar"><i></i></div>
+    <a class="btn" id="go">Ouvrir le dashboard</a>
+    <a class="back" href="/">← Retour au site</a>
+  </main>
+<script>
+  const PANEL = "http://51.68.234.157:20213/admin"; // ✏️ adresse du panel du bot (KataBump) : change-la ici si elle change
+  document.getElementById("go").href = PANEL;
+  setTimeout(() => location.replace(PANEL), 2000);
+</script>
+</body>
+</html>
